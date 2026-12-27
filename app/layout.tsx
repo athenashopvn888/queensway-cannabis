@@ -1,3 +1,4 @@
+import RefreshStoreMenu from "./components/RefreshStoreMenu";
 import FleetBannerBridge from "./components/FleetBannerBridge";
 import FleetContentProvider from "./components/FleetContentProvider";
 import MobileBar from "./components/MobileBar";
@@ -205,6 +206,7 @@ export default async function RootLayout({
         />
       </head>
       <body>
+        <RefreshStoreMenu />
         <FleetContentProvider value={{ active: fleet.active, version: fleet.version, nap: fleet.nap }}>
           <CigaretteStateProvider value={{ web: cigarettes.web.show, tv: cigarettes.tv.show }}>
             <FleetBannerBridge banners={contentBanners}>
