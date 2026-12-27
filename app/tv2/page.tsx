@@ -259,13 +259,13 @@ export default function TV2Page() {
 
   const loadData = useCallback(async () => {
     try {
-      const res = await fetch("/api/tv-data?type=items");
+      const res = await fetch("/api/tv-data?type=items", { cache: "no-store" });
       const data: Item[] = res.ok ? await res.json() : [];
       setItems(data);
       setStockUpdated(readStockUpdatedAt(res, data));
       const hi: Record<string,number> = {};
       CARD_CONFIG_RAW.forEach(c => { hi[c.id] = 0; });
-      setHighlights(hi);
+      setHighlights(previous => ({ ...hi, ...previous }));
       setLastUpdate(formatBoardTime(new Date()) || "");
     } catch (err) { console.warn("[TV2] Load failed:", err); }
   }, []);
@@ -285,7 +285,7 @@ export default function TV2Page() {
       fitToScreen();
     });
     window.addEventListener("resize", fitToScreen);
-    const refresh = setInterval(loadData, 5*60*1000);
+    const refresh = setInterval(loadData, 60_000);
     return () => {
       cancelAnimationFrame(initial);
       window.removeEventListener("resize", fitToScreen);

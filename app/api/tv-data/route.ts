@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { allFlowers, allItems } from "../../lib/products";
-import { getTvData } from "../../lib/tvStock";
+import { getTvData } from "../../lib/fullPos";
 import { getCigaretteSnapshot } from "../../lib/cigaretteFeed";
 
 export const runtime = "nodejs";
@@ -18,7 +18,8 @@ export async function GET(request: Request) {
   });
 
   const cigarettes = await getCigaretteSnapshot();
-  return NextResponse.json(body, { headers: {
+  const selected = type === "items" && !cigarettes.tv.show ? body.filter(row => !("category" in row && /CIGARETTE|GRABBA/i.test(row.category+" "+row.name) && !/BACKWOOD|PAPER|WRAP|POUCH|ZYN|VELO/i.test(row.name))) : body;
+  return NextResponse.json(selected, { headers: {
     ...headers,
     "x-tv-data-cig-tv": cigarettes.tv.show ? "1" : "0",
     "x-tv-data-cig-web": cigarettes.web.show ? "1" : "0",
